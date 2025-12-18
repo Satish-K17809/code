@@ -1,0 +1,45 @@
+import java.applet.Applet; 
+import java.awt.*; 
+ 
+/* <applet code="BarChartApplet" width=500 height=400></applet> */ 
+ 
+public class BarChartApplet extends Applet { 
+    int values[] = {50, 80, 30, 100, 65};   // Sample data 
+    String labels[] = {"A", "B", "C", "D", "E"}; // Labels for bars 
+    Color colors[] = {Color.red, Color.blue, Color.green, Color.orange, Color.magenta}; 
+ 
+    public void paint(Graphics g) { 
+        int x = 50;   // Starting x position 
+        int y = 300;  // Base line for bars 
+        int width = 40; // Width of each bar 
+        int gap = 30;   // Gap between bars 
+ 
+        g.drawLine(40, y, 400, y); // X-axis 
+        g.drawLine(40, 50, 40, y); // Y-axis 
+ 
+        for (int i = 0; i < values.length; i++) { 
+            int height = values[i] * 2; // Scale factor 
+            g.setColor(colors[i]); 
+            g.fillRect(x, y - height, width, height); // Draw bar 
+            g.setColor(Color.black); 
+            g.drawRect(x, y - height, width, height); // Outline 
+            g.drawString(labels[i], x + 10, y + 15);  // Label below bar 
+            g.drawString(String.valueOf(values[i]), x + 10, y - height - 5); // Value above bar 
+            x += width + gap; 
+        } 
+    } 
+} 
+HTML CODE: 
+<html> 
+<head> 
+    <title>Bar Chart Applet</title> 
+</head> 
+<body> 
+    <h2>Bar Chart using Java Applet</h2> 
+    <applet code="BarChartApplet.class" width="500" height="400"> 
+</applet> 
+</body> 
+</html> 
+Execution: 
+>>javac BarChartApplet.java 
+>>appletviewer BarChartApplet.html 

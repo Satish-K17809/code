@@ -1,0 +1,46 @@
+import java.applet.*;
+import java.awt.*;
+/*
+<applet code="BallAnimation.class" width=500 height=400>
+</applet>
+*/
+public class BallAnimation extends Applet implements Runnable {
+    int x = 0, y = 50;      // Ball position
+    int dx = 5;            // Movement speed
+    Thread t;
+    public void init() {
+        setBackground(Color.white);
+    }
+    public void start() {
+        t = new Thread(this);
+        t.start();
+    }
+    public void run() {
+        while (true) {
+            x += dx;
+            // Reverse direction when hitting edges
+            if (x > getWidth() - 50 || x < 0) {
+                dx = -dx;
+            }
+            repaint();
+            try {
+                Thread.sleep(50);   // Slow down animation
+            } catch (InterruptedException e) {}
+        }
+    }
+    public void paint(Graphics g) {
+        g.setColor(Color.red);
+        g.fillOval(x, y, 50, 50);   // Draw the ball
+    }
+}
+Save this as BallAnimation.html
+<html>
+<body>
+    <h2>Ball Animation Applet</h2>
+    <applet code="BallAnimation.class" width="500" height="400">
+    </applet>
+</body>
+</html>
+Command prompt
+javac BallAnimation.java
+appletviewer BallAnimation.html

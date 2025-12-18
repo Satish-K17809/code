@@ -1,0 +1,35 @@
+import java.applet.Applet; 
+import java.awt.*; 
+ 
+/* <applet code="FaceApplet" width=400 height=400></applet> */ 
+ 
+public class FaceApplet extends Applet { 
+    public void paint(Graphics g) { 
+        // Draw face outline (circle) 
+        g.drawOval(100, 50, 200, 200); 
+ 
+        // Draw eyes (two small ovals) 
+        g.fillOval(150, 100, 20, 20);  // Left eye 
+        g.fillOval(230, 100, 20, 20);  // Right eye 
+ 
+        // Draw nose (line) 
+        g.drawLine(200, 120, 200, 170); 
+ 
+        // Draw mouth (arc) 
+        g.drawArc(150, 170, 100, 50, 0, -180); 
+    } 
+} 
+HTML CODE: 
+<html> 
+<head> 
+    <title>Human Face Applet</title> 
+</head> 
+<body> 
+    <h2>Drawing a Human Face using Java Applet</h2> 
+    <applet code="FaceApplet.class" width="400" height="400"> 
+    </applet> 
+</body> 
+</html> 
+Execution: 
+>>javac FaceApplet.java 
+>>appletviewer FaceApplet.html 

@@ -1,0 +1,58 @@
+import java.applet.Applet; 
+import java.awt.*; 
+import java.awt.event.*; 
+ 
+/* <applet code="SumApplet" width=400 height=200></applet> */ 
+ 
+public class SumApplet extends Applet implements ActionListener { 
+    TextField num1, num2, result; 
+    Button addButton; 
+ 
+    public void init() { 
+        // Create labels 
+        Label l1 = new Label("Enter first number:"); 
+        Label l2 = new Label("Enter second number:"); 
+        Label l3 = new Label("Sum:"); 
+ 
+        // Create text fields 
+        num1 = new TextField(10); 
+        num2 = new TextField(10); 
+        result = new TextField(10); 
+        result.setEditable(false); 
+ 
+        // Create button 
+        addButton = new Button("Add"); 
+ 
+        // Add components to applet 
+        add(l1); 
+        add(num1); 
+        add(l2); 
+        add(num2); 
+        add(addButton); 
+        add(l3); 
+        add(result); 
+ 
+        // Register listener 
+        addButton.addActionListener(this); 
+    } 
+ 
+    public void actionPerformed(ActionEvent e) { 
+        try { 
+            int a = Integer.parseInt(num1.getText()); 
+            int b = Integer.parseInt(num2.getText()); 
+            int sum = a + b; 
+            result.setText(String.valueOf(sum)); 
+        } catch (NumberFormatException ex) { 
+            result.setText("Invalid input!"); 
+        } 
+    } 
+} 
+HTML Code: 
+<html> 
+<body> 
+<applet code="SumApplet.class" width=400 height=200></applet> 
+</body> 
+</html> 
+Execution: 
+>>javac SumApplet.java 
+>>appletviewer SumApplet.html

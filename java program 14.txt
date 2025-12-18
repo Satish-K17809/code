@@ -1,0 +1,24 @@
+import java.util.Arrays;
+import java.util.Scanner;
+class SortStrings {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of strings: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // to consume newline
+        String[] str = new String[n];
+        // Accept N strings
+        System.out.println("Enter " + n + " strings:");
+        for (int i = 0; i < n; i++) {
+            str[i] = sc.nextLine();
+        }
+        // Sorting in ascending order using Arrays.sort()
+        Arrays.sort(str);
+        // Display sorted strings
+        System.out.println("\nStrings in Ascending Order:");
+        for (String s : str) {
+            System.out.println(s);
+        }
+        sc.close();
+    }
+}

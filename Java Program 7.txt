@@ -1,0 +1,79 @@
+import java.applet.Applet;
+import java.awt.*;
+import java.awt.event.*;
+
+public class StudentReportApplet extends Applet implements ActionListener {
+    TextField nameField, regField;
+    TextField[] marksFields = new TextField[5];
+    Button generateButton;
+    TextArea reportArea;
+
+    public void init() {
+        setLayout(new GridLayout(9, 2));
+
+        // Name and Registration Number
+        add(new Label("Student Name:"));
+        nameField = new TextField(20);
+        add(nameField);
+
+        add(new Label("Registration Number:"));
+        regField = new TextField(20);
+        add(regField);
+
+        // Marks for 5 subjects
+        for (int i = 0; i < 5; i++) {
+            add(new Label("Marks for Subject " + (i + 1) + ":"));
+            marksFields[i] = new TextField(5);
+            add(marksFields[i]);
+        }
+
+        // Button and Report Area
+        generateButton = new Button("Generate Report");
+        add(generateButton);
+
+        reportArea = new TextArea(5, 40);
+        add(reportArea);
+
+        generateButton.addActionListener(this);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        String name = nameField.getText();
+        String reg = regField.getText();
+        int total = 0;
+        boolean valid = true;
+
+        for (int i = 0; i < 5; i++) {
+            try {
+                int mark = Integer.parseInt(marksFields[i].getText());
+                total += mark;
+            } catch (NumberFormatException ex) {
+                valid = false;
+                break;
+            }
+        }
+
+        if (valid) {
+            double average = total / 5.0;
+            String report = "----- Student Report -----\n";
+            report += "Name: " + name + "\n";
+            report += "Registration Number: " + reg + "\n";
+            report += "Total Marks: " + total + "\n";
+            report += "Average Marks: " + average + "\n";
+            reportArea.setText(report);
+        } else {
+            reportArea.setText("Please enter valid numeric marks for all subjects.");
+        }
+    }
+}HTML Page to Run the Applet (StudentReportApplet.html)
+<html>
+    <body>
+        <h2>Student Report Applet</h2>
+        <applet code="StudentReportApplet.class" width="500" height="400">
+        </applet>
+    </body>
+</html>
+
+Command prompt
+javac StudentReportApplet.java
+appletviewer StudentReportApplet.html

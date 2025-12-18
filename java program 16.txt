@@ -1,0 +1,31 @@
+// Interface 1
+interface InternalMarks {
+    int internal = 25; // internal marks out of 25
+    void showInternal();
+}
+// Interface 2
+interface ExternalMarks {
+    int external = 50; // external marks out of 50
+    void showExternal();
+}
+// Child class implementing both interfaces
+class Result implements InternalMarks, ExternalMarks {
+    public void showInternal() {
+        System.out.println("Internal Marks: " + internal);
+    }
+    public void showExternal() {
+        System.out.println("External Marks: " + external);
+    }
+    public void showTotal() {
+        int total = internal + external;
+        System.out.println("Total Marks: " + total);
+    }
+}
+public class MultipleInheritanceExample {
+    public static void main(String[] args) {
+        Result r = new Result();
+        r.showInternal();
+        r.showExternal();
+        r.showTotal();
+    }
+}
